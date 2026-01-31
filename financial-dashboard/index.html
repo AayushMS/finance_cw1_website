@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Private Limited - Investor Presentation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <span class="company-name">ABC Private Limited</span>
+            <span class="nav-divider">|</span>
+            <span class="presentation-title">Investor Presentation FY 2081-2087</span>
+        </div>
+        <div class="nav-controls">
+            <button id="toggleMode" class="nav-btn mode-toggle" onclick="togglePresentationMode()">
+                <span id="modeIcon">&#9634;</span> Presentation Mode
+            </button>
+            <button id="toggleSidebar" class="nav-btn" onclick="toggleSidebar()">
+                <span id="sidebarIcon">&#9776;</span> Sidebar
+            </button>
+            <button id="toggleNotes" class="nav-btn" onclick="toggleNotes()">
+                <span id="notesIcon">&#128221;</span> Notes
+            </button>
+            <div class="tts-controls">
+                <button id="ttsPlay" class="nav-btn tts-btn" onclick="toggleTTS()">
+                    <span id="ttsIcon">&#128266;</span> <span id="ttsText">Play</span>
+                </button>
+                <input type="range" id="ttsSpeed" min="0.8" max="2" step="0.1" value="1.3" onchange="updateTTSSpeed(this.value)" title="Speech Speed">
+                <span class="speed-label" id="speedLabel">1.3x</span>
+            </div>
+            <div class="slide-counter" id="slideCounter">Slide 1 / 36</div>
+        </div>
+    </nav>
+
+    <!-- Presentation Mode Navigation -->
+    <div class="presentation-nav" id="presentationNav">
+        <button class="pres-btn" onclick="prevSlide()" id="prevBtn">&larr; Previous</button>
+        <button class="pres-btn" onclick="nextSlide()" id="nextBtn">Next &rarr;</button>
+    </div>
+
+    <!-- Slide Navigation Sidebar -->
+    <aside class="slide-sidebar" id="slideSidebar">
+        <div class="sidebar-header">Slides</div>
+        <ul class="slide-list" id="slideList">
+            <!-- Populated by JS -->
+        </ul>
+    </aside>
+
+    <!-- Main Content Container -->
+    <main class="presentation-container" id="presentationContainer">
+
+        <!-- ================================================================ -->
+        <!-- SLIDE 1: TITLE SLIDE -->
+        <!-- ================================================================ -->
+        <section class="slide slide-title" id="slide-title" data-slide="1">
+            <div class="slide-content">
+                <div class="title-logo">ABC</div>
+                <h1 class="main-title">ABC Private Limited</h1>
+                <p class="subtitle">Strategic Growth & Investment Presentation</p>
+                <div class="title-meta">
+                    <p class="fiscal-year">Fiscal Years 2081-2087 (7-Year Analysis)</p>
+                    <p class="course-info">MN7029NI - Financial Decision Making</p>
+                </div>
+                <div class="presenter-info">
+                    <p><strong>Presented to:</strong> Board of Directors & Potential Investors</p>
+                    <p><strong>Date:</strong> December 2025</p>
+                </div>
+                <div class="speaker-notes" id="notes-title"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SLIDE 2: AGENDA -->
+        <!-- ================================================================ -->
+        <section class="slide slide-agenda" id="slide-agenda" data-slide="2">
+            <div class="slide-content">
+                <h2 class="slide-title">Presentation Agenda</h2>
+                <div class="agenda-grid">
+                    <div class="agenda-item" onclick="goToSlide(3)">
+                        <div class="agenda-number">01</div>
+                        <div class="agenda-text">
+                            <h3>Executive Summary</h3>
+                            <p>Investment thesis and key highlights</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item" onclick="goToSlide(4)">
+                        <div class="agenda-number">02</div>
+                        <div class="agenda-text">
+                            <h3>Section 1: The Foundation</h3>
+                            <p>4-Year Financial Health Check (Y1-Y4)</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item" onclick="goToSlide(11)">
+                        <div class="agenda-number">03</div>
+                        <div class="agenda-text">
+                            <h3>Section 2: The Opportunity</h3>
+                            <p>20mm Ply Launch & Hetauda Expansion</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item" onclick="goToSlide(15)">
+                        <div class="agenda-number">04</div>
+                        <div class="agenda-text">
+                            <h3>Section 3: The Investment Case</h3>
+                            <p>3-Year Integrated Forecast (Y5-Y7)</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item" onclick="goToSlide(18)">
+                        <div class="agenda-number">05</div>
+                        <div class="agenda-text">
+                            <h3>Section 4: The Roadmap</h3>
+                            <p>Execution Plan & Risk Management</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item" onclick="goToSlide(20)">
+                        <div class="agenda-number">06</div>
+                        <div class="agenda-text">
+                            <h3>Conclusion: The Ask</h3>
+                            <p>Investment requirements & call to action</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SLIDE 3: EXECUTIVE SUMMARY -->
+        <!-- ================================================================ -->
+        <section class="slide slide-summary" id="slide-summary" data-slide="3">
+            <div class="slide-content">
+                <h2 class="slide-title">Executive Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-box investment-thesis">
+                        <h3>Investment Thesis</h3>
+                        <p>ABC Private Limited is a profitable eco-ply manufacturer with a proven 4-year track record,
+                        seeking Rs. 35 Crore to expand capacity by 100% through factory relocation to Hetauda
+                        and launch of premium 20mm ply product line.</p>
+                    </div>
+                    <div class="kpi-row" id="summaryKPIs">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="highlights-row">
+                        <div class="highlight-box strengths">
+                            <h4>Key Strengths</h4>
+                            <ul id="keyStrengthsList"></ul>
+                        </div>
+                        <div class="highlight-box opportunity">
+                            <h4>The Opportunity</h4>
+                            <ul>
+                                <li>100% capacity expansion (1.25M to 2.5M kg)</li>
+                                <li>Premium 20mm ply with 35% higher margins</li>
+                                <li>30% cost reduction via Hetauda relocation</li>
+                                <li>First-mover in local premium segment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-summary"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 1: THE FOUNDATION (4-Year Health Check) -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 4: Company Overview -->
+        <section class="slide" id="slide-overview" data-slide="4">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Company Overview & 4-Year Performance</h2>
+                <div class="overview-grid">
+                    <div class="company-info-card">
+                        <h3>About ABC Private Limited</h3>
+                        <ul class="company-details" id="companyDetailsList">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Revenue & Profit Trend (Y1-Y7)</h3>
+                        <canvas id="revenueProfitChart"></canvas>
+                    </div>
+                </div>
+                <div class="year-legend">
+                    <span class="year-badge past">PAST (Y1-Y3)</span>
+                    <span class="year-badge present">CURRENT (Y4)</span>
+                    <span class="year-badge future">PROJECTED (Y5-Y7)</span>
+                </div>
+                <div class="speaker-notes" id="notes-overview"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Income Statement -->
+        <section class="slide" id="slide-income" data-slide="5">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Income Statement Analysis</h2>
+                <div class="two-column">
+                    <div class="table-container">
+                        <table class="financial-table" id="incomeTable">
+                            <!-- Populated by JS -->
+                        </table>
+                    </div>
+                    <div class="charts-column">
+                        <div class="chart-container small">
+                            <h4>Revenue Growth</h4>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <div class="chart-container small">
+                            <h4>Year 4 Profit Breakdown</h4>
+                            <canvas id="waterfallChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <strong>Key Insight:</strong> Revenue CAGR of 17.3% with consistent gross margins demonstrates
+                    strong operational efficiency and pricing power.
+                </div>
+                <div class="speaker-notes" id="notes-income"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Balance Sheet -->
+        <section class="slide" id="slide-balance" data-slide="6">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Balance Sheet Analysis</h2>
+                <div class="two-column">
+                    <div class="table-container">
+                        <table class="financial-table" id="balanceTable">
+                            <!-- Populated by JS -->
+                        </table>
+                    </div>
+                    <div class="charts-column">
+                        <div class="chart-container small">
+                            <h4>Asset Composition (Y4)</h4>
+                            <canvas id="assetPieChart"></canvas>
+                        </div>
+                        <div class="chart-container small">
+                            <h4>Capital Structure Evolution</h4>
+                            <canvas id="capitalStructureChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <strong>Key Insight:</strong> Total assets grow from Rs. 62.75 Cr to Rs. 109.29 Cr by Year 4,
+                    reflecting strategic capacity investments while maintaining healthy equity base.
+                </div>
+                <div class="speaker-notes" id="notes-balance"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Profitability Ratios -->
+        <section class="slide" id="slide-profitability" data-slide="7">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Profitability Analysis</h2>
+                <div class="two-column">
+                    <div class="table-container">
+                        <h3>Profitability Ratios</h3>
+                        <table class="ratio-table" id="profitabilityTable">
+                            <!-- Populated by JS -->
+                        </table>
+                        <div class="ratio-interpretation">
+                            <h4>Interpretation</h4>
+                            <ul>
+                                <li><strong>Gross Margin (28-30%):</strong> Within industry benchmark of 25-35%.
+                                Consistent margins indicate stable cost control.</li>
+                                <li><strong>Net Margin (0.2% to 9.2%):</strong> Dramatic improvement as scale
+                                economies kick in. Year 4 shows mature profitability.</li>
+                                <li><strong>ROE (0.4% to 18.8%):</strong> Exceeds cost of equity (12-15%),
+                                creating shareholder value.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="charts-column">
+                        <div class="chart-container">
+                            <h4>Margin Trends (All Years)</h4>
+                            <canvas id="marginChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Return Metrics (ROA, ROE, ROCE)</h4>
+                            <canvas id="returnChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-profitability"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Liquidity Ratios -->
+        <section class="slide" id="slide-liquidity" data-slide="8">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Liquidity & Efficiency Analysis</h2>
+                <div class="two-column">
+                    <div class="table-container">
+                        <h3>Liquidity Ratios</h3>
+                        <table class="ratio-table" id="liquidityTable">
+                            <!-- Populated by JS -->
+                        </table>
+                        <div class="ratio-interpretation">
+                            <h4>Interpretation</h4>
+                            <ul>
+                                <li><strong>Current Ratio (2.35-2.93x):</strong> Well above 1.5x benchmark.
+                                Strong ability to meet short-term obligations.</li>
+                                <li><strong>Quick Ratio (1.24-1.96x):</strong> Above 1.0x benchmark even
+                                excluding inventory. Excellent liquidity position.</li>
+                                <li><strong>Asset Turnover (1.15-1.69x):</strong> Improving efficiency
+                                in utilizing assets to generate revenue.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="charts-column">
+                        <div class="chart-container">
+                            <h4>Liquidity Ratios Trend</h4>
+                            <canvas id="liquidityChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Efficiency Ratios</h4>
+                            <canvas id="efficiencyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-liquidity"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Leverage Ratios -->
+        <section class="slide" id="slide-leverage" data-slide="9">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Leverage & Solvency Analysis</h2>
+                <div class="two-column">
+                    <div class="table-container">
+                        <h3>Leverage Ratios</h3>
+                        <table class="ratio-table" id="leverageTable">
+                            <!-- Populated by JS -->
+                        </table>
+                        <div class="ratio-interpretation">
+                            <h4>Interpretation</h4>
+                            <ul>
+                                <li><strong>D/E Ratio (0.79x):</strong> Below 1.0x industry norm.
+                                Conservative leverage with room for debt capacity.</li>
+                                <li><strong>Interest Coverage (2.42x):</strong> Above 2.0x minimum.
+                                Company can comfortably service its debt.</li>
+                                <li><strong>Debt/Assets (44%):</strong> Moderate debt levels indicate
+                                financial stability with growth flexibility.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="charts-column">
+                        <div class="chart-container">
+                            <h4>Debt-to-Equity Trend</h4>
+                            <canvas id="leverageChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Interest Coverage Ratio</h4>
+                            <canvas id="coverageChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-leverage"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 1B: COMPREHENSIVE RATIO ANALYSIS (1 CHART PER SLIDE) -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 10: Ratio Analysis Introduction -->
+        <section class="slide slide-ratio-intro" id="slide-ratio-intro" data-slide="10">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis Deep Dive</div>
+                <h2 class="slide-title">Comprehensive Ratio Analysis</h2>
+                <div class="ratio-intro-grid">
+                    <div class="ratio-intro-card">
+                        <h3>What We'll Analyze</h3>
+                        <p>A deep-dive into 25+ financial ratios across 7 categories to provide complete transparency on ABC Private Limited's financial health over our 7-year journey.</p>
+                        <p class="year-context"><strong>Year 4 = Present Year</strong> | Years 1-3 = Past | Years 5-7 = Projected Future</p>
+                    </div>
+                    <div class="ratio-categories">
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">1</span>
+                            <span class="ratio-cat-name">Profitability Ratios</span>
+                            <span class="ratio-cat-desc">Gross, Operating & Net Margins</span>
+                        </div>
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">2</span>
+                            <span class="ratio-cat-name">Return Metrics</span>
+                            <span class="ratio-cat-desc">ROE, ROCE, ROA</span>
+                        </div>
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">3</span>
+                            <span class="ratio-cat-name">Owner's Analysis</span>
+                            <span class="ratio-cat-desc">EPS, DPS, BVS</span>
+                        </div>
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">4</span>
+                            <span class="ratio-cat-name">Market Valuation</span>
+                            <span class="ratio-cat-desc">P/E, Dividend Yield</span>
+                        </div>
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">5</span>
+                            <span class="ratio-cat-name">Activity Ratios</span>
+                            <span class="ratio-cat-desc">Turnover & Efficiency</span>
+                        </div>
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">6</span>
+                            <span class="ratio-cat-name">Liquidity Ratios</span>
+                            <span class="ratio-cat-desc">Current & Quick Ratio</span>
+                        </div>
+                        <div class="ratio-cat-item">
+                            <span class="ratio-cat-num">7</span>
+                            <span class="ratio-cat-name">Leverage Ratios</span>
+                            <span class="ratio-cat-desc">D/E, Interest Coverage</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="year-legend ratio-legend">
+                    <span class="year-badge past">PAST (Y1-Y3)</span>
+                    <span class="year-badge present">PRESENT (Y4)</span>
+                    <span class="year-badge future">FUTURE (Y5-Y7)</span>
+                </div>
+                <div class="speaker-notes" id="notes-ratio-intro"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Gross Profit Margin -->
+        <section class="slide" id="slide-ra-gross-margin" data-slide="11">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Gross Profit Margin Analysis</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raGrossProfitMarginChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128202;</span>
+                        <div class="insight-content">
+                            <strong>Consistent at 28.3%:</strong> Stable across all 7 years
+                            <p>Demonstrates strong pricing power and effective cost control</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#9989;</span>
+                        <div class="insight-content">
+                            <strong>Within Industry Benchmark:</strong> 25-35% range
+                            <p>ABC is solidly positioned within manufacturing industry standards</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>Rs. 28.3 of every Rs. 100:</strong> Retained after direct costs
+                            <p>Consistent margins indicate resilient business model</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Consistent gross margins indicate strong pricing discipline and efficient cost management - the foundation for profitable growth.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-gross-margin"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: Operating & Net Profit Margins -->
+        <section class="slide" id="slide-ra-operating-net-margin" data-slide="12">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Operating & Net Profit Margins</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raOperatingNetMarginChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>Operating Margin:</strong> 3.4% → 13.9%
+                            <p>4x improvement over 7 years - operational leverage at work</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128640;</span>
+                        <div class="insight-content">
+                            <strong>Net Margin:</strong> 0.2% → 9.6%
+                            <p>53x improvement from Y1 to Y7 - transformational profitability</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> 11.2% Operating, 6.3% Net
+                            <p>Solid mid-point showing sustainable improvement trajectory</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Dramatic margin expansion demonstrates successful scaling - as revenue grows, fixed costs are spread over larger base, driving profitability.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-operating-net-margin"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: Return on Equity (ROE) -->
+        <section class="slide" id="slide-ra-roe" data-slide="13">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Return on Equity (ROE)</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raROEChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>ROE Growth:</strong> 0.37% → 24.91%
+                            <p>From near-zero to exceptional returns in 7 years</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#9989;</span>
+                        <div class="insight-content">
+                            <strong>Exceeds 15% Cost of Equity:</strong> From Y3 onwards
+                            <p>Creating real value for shareholders above required return</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> 20.45% ROE
+                            <p>Already generating strong returns with more growth ahead</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> ROE consistently exceeds cost of equity from Year 3 onwards - every rupee of shareholder investment is generating real economic value.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-roe"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 14: Return on Capital Employed (ROCE) -->
+        <section class="slide" id="slide-ra-roce" data-slide="14">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Return on Capital Employed (ROCE)</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raROCEChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>ROCE Growth:</strong> 6.94% → 36.10%
+                            <p>5x improvement in capital efficiency over 7 years</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128640;</span>
+                        <div class="insight-content">
+                            <strong>Peak Performance:</strong> 37.57% in Y6
+                            <p>Among the highest in manufacturing sector</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> 36.25% ROCE
+                            <p>Excellent capital efficiency despite expansion investments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> ROCE above 35% indicates highly efficient use of all capital invested - both equity and debt are generating exceptional returns.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-roce"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 15: Earnings Per Share (EPS) -->
+        <section class="slide" id="slide-ra-eps" data-slide="15">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Earnings Per Share (EPS)</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raEPSLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>EPS Growth:</strong> Rs. 0.52 → Rs. 56.09
+                            <p>108x growth over 7 years - exceptional earnings momentum</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>Compound Growth:</strong> ~95% annually
+                            <p>Consistent acceleration from Y4 onwards</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> Rs. 28.56 EPS
+                            <p>Strong mid-point with significant upside remaining</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> EPS growth of 108x reflects both revenue scaling and margin improvement - shareholders see direct benefit in earnings power.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-eps"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 16: Dividend Analysis -->
+        <section class="slide" id="slide-ra-dividend" data-slide="16">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Dividend Analysis (DPS & Payout)</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raDividendLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>DPS Growth:</strong> Rs. 0 → Rs. 25.24
+                            <p>Started dividends from Y2, growing consistently</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>Payout Ratio:</strong> 30% → 45%
+                            <p>Increasing as company matures while retaining growth capital</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> Rs. 8.57 DPS (30% payout)
+                            <p>Balanced approach - rewarding shareholders while funding growth</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Increasing dividends with stable payout ratio shows commitment to shareholder returns while maintaining reinvestment capacity for growth.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-dividend"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 17: Book Value Per Share -->
+        <section class="slide" id="slide-ra-bvs" data-slide="17">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Book Value Per Share (BVS)</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raBVSLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>BVS Growth:</strong> Rs. 100.37 → Rs. 225.18
+                            <p>More than doubled in 7 years through retained earnings</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>Annual Growth:</strong> ~12% compounded
+                            <p>Consistent equity accumulation builds intrinsic value</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> Rs. 139.68 BVS
+                            <p>39% growth from initial book value</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Growing book value provides capital appreciation alongside dividend income - dual return for shareholders.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-bvs"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 18: P/E Ratio Analysis -->
+        <section class="slide" id="slide-ra-pe-ratio" data-slide="18">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">P/E Ratio Analysis (Years 2-7)</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raPERatioLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128202;</span>
+                        <div class="insight-content">
+                            <strong>P/E Trend:</strong> 20.2x → 8.0x
+                            <p>Year 1 excluded (389x was meaningless due to near-zero earnings)</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>Declining Despite Growth:</strong> Value opportunity
+                            <p>Earnings growing faster than assumed share price</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> 9.78x P/E
+                            <p>Attractive for a company with 20%+ ROE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> P/E of 8x for a 20%+ growth company represents significant value opportunity - market may be underpricing earnings potential.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-pe-ratio"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 19: Asset Turnover Ratios -->
+        <section class="slide" id="slide-ra-asset-turnover" data-slide="19">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Asset Turnover Ratios</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raAssetTurnoverLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>Total Asset Turnover:</strong> 1.15x → 1.79x
+                            <p>Generating more revenue per rupee of assets</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128640;</span>
+                        <div class="insight-content">
+                            <strong>Fixed Asset Turnover:</strong> 2.12x → 4.74x
+                            <p>Excellent utilization of plant & machinery</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 Dip Explained:</strong> Expansion capacity
+                            <p>Temporary decline due to new assets not yet at full utilization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Improving turnover shows we generate more revenue per rupee of assets - operational efficiency translating to better returns.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-asset-turnover"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 20: Working Capital Turnover -->
+        <section class="slide" id="slide-ra-working-capital" data-slide="20">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Working Capital Efficiency</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raWorkingCapitalTurnoverChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128230;</span>
+                        <div class="insight-content">
+                            <strong>Inventory Turnover:</strong> 23-29x per year
+                            <p>Inventory turns every ~2 weeks - efficient production</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>Receivable Turnover:</strong> 4-6x per year
+                            <p>Collection in 60-70 days - standard for B2B manufacturing</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> Healthy working capital cycle
+                            <p>Cash conversion cycle well-managed during expansion</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Healthy turnover ratios indicate efficient working capital management - cash is not tied up unnecessarily in inventory or receivables.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-working-capital"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 21: Liquidity Ratios -->
+        <section class="slide" id="slide-ra-liquidity-large" data-slide="21">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Liquidity Ratios</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raLiquidityLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128176;</span>
+                        <div class="insight-content">
+                            <strong>Current Ratio:</strong> 4.07x → 2.80x
+                            <p>Well above 1.5x benchmark throughout - strong liquidity</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#9989;</span>
+                        <div class="insight-content">
+                            <strong>Quick Ratio:</strong> 3.40x → 2.29x
+                            <p>Above 1.0x benchmark - can meet obligations without selling inventory</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 Dip:</strong> 2.23x Current, 1.81x Quick
+                            <p>Temporary decline due to expansion - still safely above benchmarks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Strong liquidity ratios ensure comfortable margin for short-term obligations - no liquidity concerns even during expansion.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-liquidity-large"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 22: Debt-to-Equity Ratio -->
+        <section class="slide" id="slide-ra-debt-equity" data-slide="22">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Debt-to-Equity Ratio</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raDebtEquityLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>D/E Trend:</strong> 0.46x → 0.72x → 0.49x
+                            <p>Always below 1.0x benchmark - conservative financing</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 Peak:</strong> 0.72x due to expansion financing
+                            <p>Strategic leverage for growth, not excessive risk</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128681;</span>
+                        <div class="insight-content">
+                            <strong>Clear Deleveraging:</strong> Y5-Y7 trajectory
+                            <p>Debt paid down as cash flows improve</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Conservative leverage with planned deleveraging demonstrates financial prudence - debt used strategically, not recklessly.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-debt-equity"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 23: Interest Coverage Ratio -->
+        <section class="slide" id="slide-ra-interest-coverage" data-slide="23">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Interest Coverage Ratio</h2>
+
+                <!-- Single Large Chart -->
+                <div class="ratio-chart-container-large">
+                    <canvas id="raInterestCoverageLargeChart"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="ratio-key-insights">
+                    <div class="insight-item">
+                        <span class="insight-icon">&#128200;</span>
+                        <div class="insight-content">
+                            <strong>Coverage Growth:</strong> 1.08x → 12.50x
+                            <p>From tight coverage to exceptional debt servicing capacity</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#9989;</span>
+                        <div class="insight-content">
+                            <strong>Above 2.0x Benchmark:</strong> From Y2 onwards
+                            <p>Comfortable margin for interest payments</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">&#127919;</span>
+                        <div class="insight-content">
+                            <strong>Y4 (Present):</strong> 4.03x coverage
+                            <p>Generate Rs. 4 operating profit for every Rs. 1 interest</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Takeaway -->
+                <div class="ratio-takeaway">
+                    <strong>Key Takeaway:</strong> Interest coverage of 12.5x by Y7 provides substantial headroom for debt obligations - lenders have high confidence in repayment.
+                </div>
+
+                <div class="speaker-notes" id="notes-ra-interest-coverage"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 24: Ratio Summary Dashboard -->
+        <section class="slide" id="slide-ra-summary" data-slide="24">
+            <div class="slide-content">
+                <div class="section-badge section-ratio">Section 1B: Ratio Analysis</div>
+                <h2 class="slide-title">Financial Health Dashboard</h2>
+                <div class="ra-dashboard">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card green">
+                            <div class="card-header">
+                                <span class="card-icon">&#128200;</span>
+                                <span class="card-title">Profitability</span>
+                                <span class="card-rating">GREEN</span>
+                            </div>
+                            <div class="card-metrics">
+                                <div class="metric"><span class="metric-name">Gross Margin:</span><span class="metric-value">28.3%</span></div>
+                                <div class="metric"><span class="metric-name">Net Margin (Y7):</span><span class="metric-value">9.6%</span></div>
+                                <div class="metric"><span class="metric-name">ROE (Y7):</span><span class="metric-value">24.9%</span></div>
+                                <div class="metric"><span class="metric-name">ROCE (Y4):</span><span class="metric-value">36.3%</span></div>
+                            </div>
+                            <div class="card-verdict">Margins stable, returns exceed cost of capital</div>
+                        </div>
+                        <div class="dashboard-card green">
+                            <div class="card-header">
+                                <span class="card-icon">&#128176;</span>
+                                <span class="card-title">Liquidity</span>
+                                <span class="card-rating">GREEN</span>
+                            </div>
+                            <div class="card-metrics">
+                                <div class="metric"><span class="metric-name">Current Ratio:</span><span class="metric-value">2.23x - 4.07x</span></div>
+                                <div class="metric"><span class="metric-name">Quick Ratio:</span><span class="metric-value">1.81x - 3.40x</span></div>
+                                <div class="metric"><span class="metric-name">Benchmark (CR):</span><span class="metric-value">>1.5x</span></div>
+                                <div class="metric"><span class="metric-name">Benchmark (QR):</span><span class="metric-value">>1.0x</span></div>
+                            </div>
+                            <div class="card-verdict">Well above benchmarks throughout</div>
+                        </div>
+                        <div class="dashboard-card green">
+                            <div class="card-header">
+                                <span class="card-icon">&#128295;</span>
+                                <span class="card-title">Efficiency</span>
+                                <span class="card-rating">GREEN</span>
+                            </div>
+                            <div class="card-metrics">
+                                <div class="metric"><span class="metric-name">Asset Turnover:</span><span class="metric-value">1.15x → 1.79x</span></div>
+                                <div class="metric"><span class="metric-name">Fixed Asset TO:</span><span class="metric-value">2.12x → 4.74x</span></div>
+                                <div class="metric"><span class="metric-name">Inventory TO:</span><span class="metric-value">~26x/year</span></div>
+                                <div class="metric"><span class="metric-name">Collection Days:</span><span class="metric-value">~60-70 days</span></div>
+                            </div>
+                            <div class="card-verdict">Strong utilization, improving ratios</div>
+                        </div>
+                        <div class="dashboard-card yellow">
+                            <div class="card-header">
+                                <span class="card-icon">&#128200;</span>
+                                <span class="card-title">Leverage</span>
+                                <span class="card-rating">YELLOW</span>
+                            </div>
+                            <div class="card-metrics">
+                                <div class="metric"><span class="metric-name">D/E Ratio:</span><span class="metric-value">0.46x → 0.72x → 0.49x</span></div>
+                                <div class="metric"><span class="metric-name">Debt/Assets:</span><span class="metric-value">32.8% → 9.0%</span></div>
+                                <div class="metric"><span class="metric-name">Interest Coverage:</span><span class="metric-value">1.08x → 12.5x</span></div>
+                                <div class="metric"><span class="metric-name">Benchmark (D/E):</span><span class="metric-value"><1.0x</span></div>
+                            </div>
+                            <div class="card-verdict">Temporary elevation for expansion, clear deleveraging path</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-conclusion">
+                        <div class="conclusion-score">
+                            <span class="score-letter">A-</span>
+                            <span class="score-text">Overall Ratio Health</span>
+                        </div>
+                        <p>ABC Private Limited demonstrates strong financial fundamentals across all ratio categories. The Year 4 expansion temporarily impacts some metrics, but the trajectory is positive across all dimensions.</p>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-ra-summary"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- END OF RATIO ANALYSIS SECTION -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 25: Financial Health Summary -->
+        <section class="slide" id="slide-health-summary" data-slide="25">
+            <div class="slide-content">
+                <div class="section-badge">Section 1: The Foundation</div>
+                <h2 class="slide-title">Financial Health Summary</h2>
+                <div class="health-scorecard">
+                    <div class="score-header">
+                        <div class="overall-score">
+                            <span class="score-value">B+</span>
+                            <span class="score-label">Overall Financial Health</span>
+                        </div>
+                        <p class="score-description">Strong fundamentals with proven growth trajectory.
+                        Ready for strategic expansion.</p>
+                    </div>
+                    <div class="score-grid">
+                        <div class="score-item green">
+                            <div class="score-category">Profitability</div>
+                            <div class="score-rating">A</div>
+                            <div class="score-detail">ROE 18.8% exceeds cost of equity. Consistent margin improvement.</div>
+                        </div>
+                        <div class="score-item green">
+                            <div class="score-category">Liquidity</div>
+                            <div class="score-rating">A</div>
+                            <div class="score-detail">Current ratio 2.93x well above 1.5x benchmark. Strong cash position.</div>
+                        </div>
+                        <div class="score-item yellow">
+                            <div class="score-category">Efficiency</div>
+                            <div class="score-rating">B+</div>
+                            <div class="score-detail">Asset turnover improving. Fixed asset efficiency declining due to new investments.</div>
+                        </div>
+                        <div class="score-item green">
+                            <div class="score-category">Leverage</div>
+                            <div class="score-rating">A-</div>
+                            <div class="score-detail">D/E 0.79x conservative. Room for Rs. 35 Cr additional debt.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="foundation-conclusion">
+                    <h3>Section 1 Conclusion</h3>
+                    <p>ABC Private Limited demonstrates strong financial health with improving profitability,
+                    excellent liquidity, and conservative leverage. The company has successfully navigated
+                    its growth phase and is now positioned to undertake a strategic expansion initiative.</p>
+                </div>
+                <div class="speaker-notes" id="notes-health"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 2: THE OPPORTUNITY (Entrepreneurial Initiative) -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 26: Initiative Overview -->
+        <section class="slide" id="slide-initiative" data-slide="26">
+            <div class="slide-content">
+                <div class="section-badge section-2">Section 2: The Opportunity</div>
+                <h2 class="slide-title">The Strategic Initiative</h2>
+                <div class="initiative-overview">
+                    <div class="initiative-card main">
+                        <h3>20mm Premium Eco-Ply Launch + Hetauda Expansion</h3>
+                        <p>A transformative investment to double production capacity and capture the
+                        premium plywood market segment through factory relocation and new product line.</p>
+                    </div>
+                    <div class="initiative-details">
+                        <div class="initiative-item">
+                            <div class="initiative-icon">&#128204;</div>
+                            <h4>New Product: 20mm Eco-Ply</h4>
+                            <ul>
+                                <li>35 kg/sheet premium product</li>
+                                <li>35% higher gross margins</li>
+                                <li>First local manufacturer</li>
+                                <li>Target: Commercial construction</li>
+                            </ul>
+                        </div>
+                        <div class="initiative-item">
+                            <div class="initiative-icon">&#127981;</div>
+                            <h4>Factory Relocation</h4>
+                            <ul>
+                                <li>Kathmandu to Hetauda Industrial Corridor</li>
+                                <li>30% lower operating costs</li>
+                                <li>Better logistics access</li>
+                                <li>Industrial zone incentives</li>
+                            </ul>
+                        </div>
+                        <div class="initiative-item">
+                            <div class="initiative-icon">&#128200;</div>
+                            <h4>Capacity Expansion</h4>
+                            <ul>
+                                <li>1.25M to 2.5M kg/year</li>
+                                <li>100% capacity increase</li>
+                                <li>New automated machinery</li>
+                                <li>Modern production facility</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-initiative"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 27: Market Opportunity -->
+        <section class="slide" id="slide-market" data-slide="27">
+            <div class="slide-content">
+                <div class="section-badge section-2">Section 2: The Opportunity</div>
+                <h2 class="slide-title">Market Opportunity Analysis</h2>
+                <div class="market-grid">
+                    <div class="market-card">
+                        <h3>Nepal Construction Industry</h3>
+                        <div class="market-stats">
+                            <div class="stat">
+                                <span class="stat-value">Rs. 450 Bn</span>
+                                <span class="stat-label">Market Size (2024)</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">8-10%</span>
+                                <span class="stat-label">Annual Growth</span>
+                            </div>
+                        </div>
+                        <p>Post-earthquake reconstruction, urbanization, and infrastructure projects
+                        driving sustained demand for quality building materials.</p>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Nepal Plywood Market Growth</h4>
+                        <canvas id="marketSizeChart"></canvas>
+                    </div>
+                </div>
+                <div class="market-opportunity-box">
+                    <h3>20mm Ply Market Gap</h3>
+                    <div class="opportunity-stats">
+                        <div class="opp-stat">
+                            <span class="opp-value">40%</span>
+                            <span class="opp-label">Current demand met by imports</span>
+                        </div>
+                        <div class="opp-stat">
+                            <span class="opp-value">35%</span>
+                            <span class="opp-label">Higher margins vs standard ply</span>
+                        </div>
+                        <div class="opp-stat">
+                            <span class="opp-value">0</span>
+                            <span class="opp-label">Local premium manufacturers</span>
+                        </div>
+                    </div>
+                    <p><strong>Opportunity:</strong> First-mover advantage in local premium 20mm ply manufacturing
+                    to capture import substitution market worth Rs. 5+ Billion annually.</p>
+                </div>
+                <div class="speaker-notes" id="notes-market"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 28: Investment Requirements -->
+        <section class="slide" id="slide-investment-req" data-slide="28">
+            <div class="slide-content">
+                <div class="section-badge section-2">Section 2: The Opportunity</div>
+                <h2 class="slide-title">Investment Requirements</h2>
+                <div class="investment-grid">
+                    <div class="investment-total">
+                        <div class="total-amount">Rs. 35 Crore</div>
+                        <div class="total-label">Total Investment Required</div>
+                    </div>
+                    <div class="investment-breakdown">
+                        <div class="breakdown-item">
+                            <div class="breakdown-icon land">&#127968;</div>
+                            <div class="breakdown-details">
+                                <h4>Land Acquisition (Hetauda)</h4>
+                                <span class="breakdown-amount">Rs. 10 Crore</span>
+                                <p>5 Bigha industrial land in Hetauda Industrial Corridor</p>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-icon machinery">&#9881;</div>
+                            <div class="breakdown-details">
+                                <h4>Machinery & Equipment</h4>
+                                <span class="breakdown-amount">Rs. 25 Crore</span>
+                                <p>State-of-the-art automated production lines for 20mm ply</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Investment Allocation</h4>
+                        <canvas id="investmentPieChart"></canvas>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-investment-req"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 29: Strategic Rationale -->
+        <section class="slide" id="slide-rationale" data-slide="29">
+            <div class="slide-content">
+                <div class="section-badge section-2">Section 2: The Opportunity</div>
+                <h2 class="slide-title">Strategic Rationale: Why This? Why Now?</h2>
+                <div class="rationale-grid">
+                    <div class="rationale-item">
+                        <h3>Why 20mm Ply?</h3>
+                        <ul>
+                            <li>Highest margin product in plywood segment</li>
+                            <li>Growing demand from commercial construction</li>
+                            <li>Limited local competition</li>
+                            <li>Import substitution opportunity</li>
+                            <li>Premium positioning aligns with eco-brand</li>
+                        </ul>
+                    </div>
+                    <div class="rationale-item">
+                        <h3>Why Hetauda?</h3>
+                        <ul>
+                            <li>76 km from Kathmandu - accessible</li>
+                            <li>On East-West Highway - logistics hub</li>
+                            <li>30% lower land/labor costs</li>
+                            <li>Industrial zone tax incentives</li>
+                            <li>Closer to India border for raw materials</li>
+                        </ul>
+                    </div>
+                    <div class="rationale-item">
+                        <h3>Why Now?</h3>
+                        <ul>
+                            <li>Strong financial position (ROE 18.8%)</li>
+                            <li>Low leverage (D/E 0.79x) - debt capacity available</li>
+                            <li>Market timing - post-pandemic recovery</li>
+                            <li>Competitor complacency - window of opportunity</li>
+                            <li>Land prices in Hetauda still reasonable</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <strong>Strategic Fit:</strong> This initiative leverages our existing eco-brand,
+                    manufacturing expertise, and distribution network while addressing a clear market gap.
+                </div>
+                <div class="speaker-notes" id="notes-rationale"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 3: THE INVESTMENT CASE (3-Year Forecast) -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 30: 7-Year Trajectory -->
+        <section class="slide" id="slide-trajectory" data-slide="30">
+            <div class="slide-content">
+                <div class="section-badge section-3">Section 3: The Investment Case</div>
+                <h2 class="slide-title">7-Year Financial Trajectory</h2>
+                <div class="trajectory-view">
+                    <div class="chart-container large">
+                        <canvas id="futureChart"></canvas>
+                    </div>
+                    <div class="trajectory-highlights">
+                        <div class="highlight-stat">
+                            <span class="stat-value">185%</span>
+                            <span class="stat-label">Revenue Growth (Y1 to Y7)</span>
+                        </div>
+                        <div class="highlight-stat">
+                            <span class="stat-value">145x</span>
+                            <span class="stat-label">Net Profit Multiple (Y1 to Y7)</span>
+                        </div>
+                        <div class="highlight-stat">
+                            <span class="stat-value">49%</span>
+                            <span class="stat-label">Y4 Revenue Jump (Initiative Impact)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="year-legend">
+                    <span class="year-badge past">ACTUAL (Y1-Y3)</span>
+                    <span class="year-badge present">CURRENT (Y4)</span>
+                    <span class="year-badge future">PROJECTED (Y5-Y7)</span>
+                </div>
+                <div class="speaker-notes" id="notes-trajectory"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 31: With vs Without Comparison -->
+        <section class="slide" id="slide-comparison" data-slide="31">
+            <div class="slide-content">
+                <div class="section-badge section-3">Section 3: The Investment Case</div>
+                <h2 class="slide-title">With vs Without Initiative</h2>
+                <div class="comparison-view">
+                    <div class="chart-container">
+                        <canvas id="initiativeComparisonChart"></canvas>
+                    </div>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Metric (Year 7)</th>
+                                    <th>Without Initiative</th>
+                                    <th>With Initiative</th>
+                                    <th>Difference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Revenue</td>
+                                    <td>Rs. 140 Cr</td>
+                                    <td>Rs. 205 Cr</td>
+                                    <td class="positive">+46%</td>
+                                </tr>
+                                <tr>
+                                    <td>Net Profit</td>
+                                    <td>Rs. 8 Cr</td>
+                                    <td>Rs. 18.9 Cr</td>
+                                    <td class="positive">+136%</td>
+                                </tr>
+                                <tr>
+                                    <td>ROE</td>
+                                    <td>~12%</td>
+                                    <td>23.7%</td>
+                                    <td class="positive">+11.7pp</td>
+                                </tr>
+                                <tr>
+                                    <td>Market Position</td>
+                                    <td>Regional player</td>
+                                    <td>Premium leader</td>
+                                    <td class="positive">Strategic upgrade</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <strong>Value Creation:</strong> The initiative unlocks Rs. 65+ Crore in additional
+                    revenue and Rs. 11 Crore in additional profit by Year 7.
+                </div>
+                <div class="speaker-notes" id="notes-comparison"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 32: Funding Strategy -->
+        <section class="slide" id="slide-funding" data-slide="32">
+            <div class="slide-content">
+                <div class="section-badge section-3">Section 3: The Investment Case</div>
+                <h2 class="slide-title">Funding Strategy & Shareholder Returns</h2>
+                <div class="funding-grid">
+                    <div class="funding-structure">
+                        <h3>Proposed Funding Mix</h3>
+                        <div class="chart-container">
+                            <canvas id="fundingStructureChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="funding-details">
+                        <h3>Funding Sources</h3>
+                        <div class="funding-item">
+                            <span class="funding-type debt">Long-term Bank Loan</span>
+                            <span class="funding-amount">Rs. 27 Crore (70%)</span>
+                            <p>10-year term @ 12% interest, secured against new assets</p>
+                        </div>
+                        <div class="funding-item">
+                            <span class="funding-type wc">Working Capital Facility</span>
+                            <span class="funding-amount">Rs. 8 Crore (21%)</span>
+                            <p>Revolving credit for operational needs</p>
+                        </div>
+                        <div class="funding-item">
+                            <span class="funding-type equity">Internal Accruals</span>
+                            <span class="funding-amount">Rs. 3.5 Crore (9%)</span>
+                            <p>Retained earnings from Y3-Y4 operations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="returns-section">
+                    <h3>Projected Shareholder Returns</h3>
+                    <div class="chart-container">
+                        <canvas id="roeTrendChart"></canvas>
+                    </div>
+                    <div class="returns-highlight">
+                        <p><strong>ROE Improvement:</strong> 0.4% (Y1) to 18.8% (Y4) to 23.7% (Y7)</p>
+                        <p><strong>Payback Period:</strong> ~3 years from investment</p>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-funding"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 4: THE ROADMAP (Execution & Risk) -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 33: Implementation Timeline -->
+        <section class="slide" id="slide-timeline" data-slide="33">
+            <div class="slide-content">
+                <div class="section-badge section-4">Section 4: The Roadmap</div>
+                <h2 class="slide-title">Implementation Timeline</h2>
+                <div class="timeline-container">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-phase">Q1-Q2 Y4</div>
+                            <div class="timeline-content">
+                                <h4>Planning & Financing</h4>
+                                <ul>
+                                    <li>Secure bank financing</li>
+                                    <li>Finalize land acquisition</li>
+                                    <li>Complete architectural plans</li>
+                                    <li>Obtain regulatory approvals</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-phase">Q3-Q4 Y4</div>
+                            <div class="timeline-content">
+                                <h4>Construction & Setup</h4>
+                                <ul>
+                                    <li>Factory construction begins</li>
+                                    <li>Machinery procurement</li>
+                                    <li>Staff recruitment & training</li>
+                                    <li>Supplier agreements signed</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-phase">Q1-Q2 Y5</div>
+                            <div class="timeline-content">
+                                <h4>Commissioning</h4>
+                                <ul>
+                                    <li>Machinery installation</li>
+                                    <li>Trial production runs</li>
+                                    <li>Quality certification</li>
+                                    <li>Soft launch 20mm ply</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-phase">Q3 Y5+</div>
+                            <div class="timeline-content">
+                                <h4>Full Operations</h4>
+                                <ul>
+                                    <li>Full production capacity</li>
+                                    <li>National distribution</li>
+                                    <li>Marketing campaign</li>
+                                    <li>Performance monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-timeline"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 34: Risk Assessment -->
+        <section class="slide" id="slide-risk" data-slide="34">
+            <div class="slide-content">
+                <div class="section-badge section-4">Section 4: The Roadmap</div>
+                <h2 class="slide-title">Risk Assessment & Mitigation</h2>
+                <div class="risk-grid">
+                    <div class="risk-matrix">
+                        <h3>Risk Matrix</h3>
+                        <div class="chart-container">
+                            <canvas id="riskMatrixChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="risk-details">
+                        <h3>Key Risks & Mitigation</h3>
+                        <div class="risk-item high">
+                            <div class="risk-header">
+                                <span class="risk-name">Market Risk</span>
+                                <span class="risk-level">Medium-High</span>
+                            </div>
+                            <p><strong>Risk:</strong> Demand for 20mm ply below projections</p>
+                            <p><strong>Mitigation:</strong> Pre-orders secured from distributors;
+                            flexible production mix between product variants</p>
+                        </div>
+                        <div class="risk-item medium">
+                            <div class="risk-header">
+                                <span class="risk-name">Operational Risk</span>
+                                <span class="risk-level">Medium</span>
+                            </div>
+                            <p><strong>Risk:</strong> Factory relocation disruption</p>
+                            <p><strong>Mitigation:</strong> Phased transition; maintain Kathmandu
+                            operations until Hetauda fully operational</p>
+                        </div>
+                        <div class="risk-item medium">
+                            <div class="risk-header">
+                                <span class="risk-name">Financial Risk</span>
+                                <span class="risk-level">Medium</span>
+                            </div>
+                            <p><strong>Risk:</strong> Increased debt burden</p>
+                            <p><strong>Mitigation:</strong> Conservative D/E maintained below 1.0x;
+                            strong cash reserves; interest coverage >2x</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-risk"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- CONCLUSION: THE ASK -->
+        <!-- ================================================================ -->
+
+        <!-- SLIDE 35: Investment Ask -->
+        <section class="slide slide-ask" id="slide-ask" data-slide="35">
+            <div class="slide-content">
+                <div class="section-badge conclusion">Conclusion</div>
+                <h2 class="slide-title">The Investment Ask</h2>
+                <div class="ask-container">
+                    <div class="ask-box board">
+                        <h3>For the Board of Directors</h3>
+                        <div class="ask-amount">Rs. 35 Crore</div>
+                        <p class="ask-description">We seek board approval for the Hetauda expansion
+                        and 20mm Ply launch to capture the premium plywood market opportunity.</p>
+                        <ul class="ask-details">
+                            <li>Long-term bank financing: Rs. 27 Crore</li>
+                            <li>Working capital facility: Rs. 8 Crore</li>
+                            <li>Internal accruals contribution: Rs. 3.5 Crore</li>
+                        </ul>
+                    </div>
+                    <div class="ask-box investor">
+                        <h3>For External Investors</h3>
+                        <div class="ask-amount">Rs. 7.5 Crore for 15% Equity</div>
+                        <p class="ask-description">Alternative: Equity investment opportunity
+                        with projected 3x return over 5 years.</p>
+                        <ul class="ask-details">
+                            <li>Pre-money valuation: Rs. 42.5 Crore</li>
+                            <li>Post-money valuation: Rs. 50 Crore</li>
+                            <li>Expected ROI: 25%+ annually</li>
+                            <li>Exit options: IPO or strategic sale</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="value-proposition">
+                    <h3>Why Invest in ABC Private Limited?</h3>
+                    <div class="value-points">
+                        <div class="value-item">
+                            <span class="value-icon">&#9989;</span>
+                            <span>Proven 4-year track record with 17% revenue CAGR</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">&#9989;</span>
+                            <span>Strong financial health: ROE 18.8%, D/E 0.79x</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">&#9989;</span>
+                            <span>Clear market opportunity in premium plywood</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">&#9989;</span>
+                            <span>Experienced management team</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">&#9989;</span>
+                            <span>Sustainable eco-friendly product line</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-ask"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 36: Thank You -->
+        <section class="slide slide-thank-you" id="slide-thank-you" data-slide="36">
+            <div class="slide-content">
+                <div class="thank-you-content">
+                    <h2>Thank You</h2>
+                    <div class="closing-message">
+                        <p>We appreciate your time and consideration.</p>
+                        <p>ABC Private Limited is ready to take the next step in our growth journey.</p>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Questions & Discussion</h3>
+                        <p>We welcome your questions and feedback.</p>
+                    </div>
+                    <div class="key-takeaways">
+                        <h3>Key Takeaways</h3>
+                        <ul>
+                            <li>Strong 4-year financial foundation</li>
+                            <li>Clear strategic initiative with Rs. 35 Cr investment</li>
+                            <li>Projected ROE improvement to 23.7%</li>
+                            <li>Conservative risk profile with mitigation strategies</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="speaker-notes" id="notes-thankyou"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="slide-footer">
+        ABC Private Limited | MN7029NI Financial Decision Making | All amounts in Rs. Crores
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Presentation Mode Script -->
+    <script>
+        // Presentation Mode Variables
+        let presentationMode = false;
+        let currentSlide = 1;
+        const totalSlides = 36;
+
+        // Initialize slide list
+        function initSlideList() {
+            const slideList = document.getElementById('slideList');
+            if (!slideList) {
+                console.error('Slide list element not found');
+                return;
+            }
+
+            // Clear existing items
+            slideList.innerHTML = '';
+
+            const slides = document.querySelectorAll('.slide');
+            console.log('Found', slides.length, 'slides');
+
+            slides.forEach((slide, index) => {
+                const slideNum = index + 1;
+                const titleEl = slide.querySelector('.slide-title, .main-title, h2');
+                const title = titleEl?.textContent?.trim() || `Slide ${slideNum}`;
+                const li = document.createElement('li');
+
+                // Create slide number badge
+                const numSpan = document.createElement('span');
+                numSpan.className = 'slide-num';
+                numSpan.textContent = slideNum;
+
+                // Create title text
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'slide-title-text';
+                titleSpan.textContent = title.length > 22 ? title.substring(0, 22) + '...' : title;
+
+                // Create play button for TTS
+                const playBtn = document.createElement('span');
+                playBtn.className = 'slide-play-btn';
+                playBtn.innerHTML = '&#9658;'; // Play icon
+                playBtn.title = 'Play narration for this slide';
+                playBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    goToSlideAndPlay(slideNum);
+                };
+
+                li.appendChild(numSpan);
+                li.appendChild(titleSpan);
+                li.appendChild(playBtn);
+                li.onclick = () => goToSlide(slideNum);
+                li.id = `slide-link-${slideNum}`;
+                slideList.appendChild(li);
+            });
+
+            console.log('Slide list initialized with', slideList.children.length, 'items');
+        }
+
+        // Go to slide and start TTS
+        function goToSlideAndPlay(num) {
+            goToSlide(num);
+            // Wait for slide transition then play TTS
+            setTimeout(() => {
+                if (typeof playCurrentSlideNotes === 'function') {
+                    playCurrentSlideNotes();
+                }
+            }, 300);
+        }
+
+        // Toggle Presentation Mode
+        function togglePresentationMode() {
+            presentationMode = !presentationMode;
+            const container = document.getElementById('presentationContainer');
+            const nav = document.getElementById('presentationNav');
+            const modeBtn = document.getElementById('toggleMode');
+            const modeIcon = document.getElementById('modeIcon');
+
+            if (presentationMode) {
+                container.classList.add('presentation-mode');
+                nav.classList.add('active');
+                modeBtn.classList.add('active');
+                modeIcon.innerHTML = '&#9635;';
+                showSlide(currentSlide);
+            } else {
+                container.classList.remove('presentation-mode');
+                nav.classList.remove('active');
+                modeBtn.classList.remove('active');
+                modeIcon.innerHTML = '&#9634;';
+                document.querySelectorAll('.slide').forEach(s => s.classList.remove('hidden'));
+            }
+        }
+
+        // Show specific slide
+        function showSlide(num) {
+            if (!presentationMode) return;
+
+            currentSlide = Math.max(1, Math.min(num, totalSlides));
+
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                if (index + 1 === currentSlide) {
+                    slide.classList.remove('hidden');
+                    slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    slide.classList.add('hidden');
+                }
+            });
+
+            updateSlideCounter();
+            updateSlideList();
+
+            // Stop TTS when changing slides
+            if (typeof onSlideChange === 'function') {
+                onSlideChange(currentSlide);
+            }
+        }
+
+        // Navigate slides
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        function goToSlide(num) {
+            if (presentationMode) {
+                showSlide(num);
+            } else {
+                const slide = document.querySelector(`[data-slide="${num}"]`);
+                if (slide) {
+                    slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+            currentSlide = num;
+            updateSlideCounter();
+            updateSlideList();
+
+            // Stop TTS when changing slides
+            if (typeof onSlideChange === 'function') {
+                onSlideChange(currentSlide);
+            }
+        }
+
+        // Update slide counter
+        function updateSlideCounter() {
+            document.getElementById('slideCounter').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+        }
+
+        // Update slide list highlighting
+        function updateSlideList() {
+            document.querySelectorAll('.slide-list li').forEach((li, index) => {
+                li.classList.toggle('active', index + 1 === currentSlide);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (presentationMode) {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    prevSlide();
+                } else if (e.key === 'Escape') {
+                    togglePresentationMode();
+                }
+            }
+        });
+
+        // Scroll detection for slide counter (scroll mode)
+        function updateCurrentSlideOnScroll() {
+            if (presentationMode) return;
+
+            const slides = document.querySelectorAll('.slide');
+            let current = 1;
+
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top <= 100) {
+                    current = index + 1;
+                }
+            });
+
+            currentSlide = current;
+            updateSlideCounter();
+            updateSlideList();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initSlideList();
+            updateSlideCounter();
+
+            // Throttled scroll listener
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(updateCurrentSlideOnScroll, 100);
+            });
+        });
+    </script>
+</body>
+</html>
